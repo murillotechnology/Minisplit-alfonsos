@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#efb990"/><stop offset="1" stop-color="#ffe5bb"/></linearGradient>
+ <filter id="texture"><feTurbulence baseFrequency=".56" numOctaves="3" stitchTiles="stitch"/></filter>
+ <g id="cactus" fill="none" stroke="currentColor" stroke-linecap="round">
+  <path stroke-width="34" d="M0 0V-284"/>
+  <path stroke-width="24" d="M0-97Q-55-97-55-136V-191M0-164Q48-164 48-202V-238"/>
+  <path stroke="#fff" opacity=".23" stroke-width="4" d="M-8 0V-282M-61-191V-130M43-236V-201"/>
+ </g>
+ <g id="agave">
+ <path transform="rotate(-84) scale(0.7)" fill="#133d34" d="M0 0Q-35-43 0-142Q29-40 0 0"/>
+<path transform="rotate(-70) scale(0.75)" fill="#44775a" d="M0 0Q-35-43 0-142Q29-40 0 0"/>
+<path transform="rotate(-56) scale(0.8)" fill="#73966b" d="M0 0Q-35-43 0-142Q29-40 0 0"/>
+<path transform="rotate(-42) scale(0.85)" fill="#285948" d="M0 0Q-35-43 0-142Q29-40 0 0"/>
+<path transform="rotate(-28) scale(0.9)" fill="#133d34" d="M0 0Q-35-43 0-142Q29-40 0 0"/>
+<path transform="rotate(-14) scale(0.95)" fill="#44775a" d="M0 0Q-35-43 0-142Q29-40 0 0"/>
+<path transform="rotate(0) scale(1)" fill="#73966b" d="M0 0Q-35-43 0-142Q29-40 0 0"/>
+<path transform="rotate(14) scale(0.95)" fill="#285948" d="M0 0Q-35-43 0-142Q29-40 0 0"/>
+<path transform="rotate(28) scale(0.9)" fill="#133d34" d="M0 0Q-35-43 0-142Q29-40 0 0"/>
+<path transform="rotate(42) scale(0.85)" fill="#44775a" d="M0 0Q-35-43 0-142Q29-40 0 0"/>
+<path transform="rotate(56) scale(0.8)" fill="#73966b" d="M0 0Q-35-43 0-142Q29-40 0 0"/>
+<path transform="rotate(70) scale(0.75)" fill="#285948" d="M0 0Q-35-43 0-142Q29-40 0 0"/>
+<path transform="rotate(84) scale(0.7)" fill="#133d34" d="M0 0Q-35-43 0-142Q29-40 0 0"/>
+ </g>
+</defs>
+<path fill="url(#sky)" d="M0 0H640V600H0z"/>
+<circle fill="#fff2c6" cx="412" cy="126" r="81"/>
+<path fill="#cf7853" d="M0 215L110 111 132 122 159 112 246 202 290 184 342 217 470 154 488 158 570 98 640 149V393H0"/>
+<path fill="#a14d37" d="M0 156L89 229 128 210 264 292 409 235 522 258 640 191V407H0"/>
+<path fill="#eeb574" d="M0 329H640V600H0"/>
+<path fill="#a6472c" d="M240 390V228L332 197V407Z"/>
+<path fill="#f7cb95" d="M322 198H640V408H322Z"/>
+<path fill="#d88254" d="M322 214H640V229H322Z"/>
+<path fill="#4c3025" d="M315 192H640V207H315Z"/>
+<path fill="#243d32" d="M369 404V310a49 49 0 0 1 98 0V404M519 263H609V350H519Z"/>
+<path fill="#94502f" d="M392 404V310Q392 272 433 263Q369 251 369 310V404M519 263H609V277H532V350H519"/>
+<path stroke="#f3bf88" stroke-width="6" d="M564 263V350M519 306H609"/>
+<path fill="#fff0c6" d="M372 404H469Q259 463 448 499L640 557V600H310Q128 452 372 404"/>
+<use href="#cactus" transform="translate(144 416) scale(1.14)" color="#20513f"/>
+<use href="#cactus" transform="translate(231 410) scale(.56)" color="#648457"/>
+<path fill="#b95a36" d="M0 403Q120 333 299 423Q208 474 252 600H0M640 391Q499 388 430 456L640 521"/>
+<use href="#agave" transform="translate(545 452) scale(.68)"/>
+<use href="#agave" transform="translate(66 460) scale(.89)"/>
+<use href="#agave" transform="translate(216 484) scale(.54)"/>
+<path fill="#163e34" d="M0 505Q196 495 362 600H0M640 481L414 600H640"/>
+<use href="#agave" transform="translate(123 615) scale(1.36)"/>
+<use href="#agave" transform="translate(602 615) scale(1.44)"/>
+<path filter="url(#texture)" opacity=".16" d="M0 0H640V600H0z"/>
+</svg>
