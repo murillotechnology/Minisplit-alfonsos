@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, MessageCircle, MessageSquare, Phone, Sprout, Star, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MessageCircle, MessageSquare, Phone, AirVent, Star, MapPin } from "lucide-react";
 import { siteConfig as s } from "@/config/siteConfig";
 import Form from "./Form";
 
@@ -11,11 +11,11 @@ const FloatingIcon = { tel: Phone, sms: MessageSquare, whatsapp: MessageCircle }
 export function Header() {
   return <header className="sticky top-0 z-20 border-b border-black/10 bg-paper">
     <div className="wrap flex h-18 items-center justify-between md:h-21">
-      <a href="#" className="flex items-center gap-2 font-serif text-xl font-bold tracking-tight sm:text-3xl"><Sprout size={32}/>{s.name}</a>
+      <a href="#" className="flex items-center gap-2 font-serif text-xl font-bold tracking-tight sm:text-3xl"><AirVent size={32}/>{s.name}</a>
       <nav className="hidden gap-9 font-medium md:flex">
-        <a href="#services">{c.services}</a><a href="#reviews">{c.reviews}</a><a href="#contact">{c.contact}</a>
+        <a href="#services">{c.services}</a>{!!g.reviews.length && <a href="#reviews">{c.reviews}</a>}<a href="#contact">{c.contact}</a>
       </nav>
-      <a href={links.tel} className="btn bg-brand text-white"><Phone size={16}/><span className="sm:hidden">{c.tel}</span><span className="hidden sm:inline">{s.phone}</span></a>
+      {number && <a href={s.demo ? undefined : links.tel} className="btn bg-brand text-white"><Phone size={16}/><span className="sm:hidden">{c.tel}</span><span className="hidden sm:inline">{s.phone}</span></a>}
     </div>
   </header>;
 }
@@ -75,15 +75,18 @@ export function Contact() {
   return <section id="contact" className="bg-brand text-paper">
     <div className="wrap grid gap-10 pt-16 pb-28 md:grid-cols-2">
       <div><h2>{c.contactTitle}</h2>
-        <Form copy={c} email={s.email} webhook={!!process.env.CONTACT_WEBHOOK_URL}/>
+        {(s.email || process.env.CONTACT_WEBHOOK_URL) && <fieldset disabled={s.demo}>
+          {s.demo && <p className="mt-4">{c.demoNotice}</p>}
+          <Form copy={c} email={s.email} webhook={!!process.env.CONTACT_WEBHOOK_URL}/>
+        </fieldset>}
       </div>
       <div className="space-y-3">
-        <address>{a.streetAddress}, {a.addressLocality}, {a.addressRegion} {a.postalCode}</address>
+        <address>{a.streetAddress && a.streetAddress + ", "}{a.addressLocality}, {a.addressRegion} {a.postalCode}</address>
         {s.hours.map(h => <p key={h.label}>{h.label} · {h.opens} – {h.closes}</p>)}
-        <a href={links.tel} className="inline-block underline">{s.phone}</a>
+        {number && <a href={s.demo ? undefined : links.tel} className="inline-block underline">{s.phone}</a>}
         <iframe title={s.name} src={s.map} loading="lazy" className="h-72 w-full rounded-2xl"/>
       </div>
     </div>
-    <a href={links[s.floating]} aria-label={c[s.floating]} className="fixed right-5 bottom-5 grid size-15 place-items-center rounded-full border-2 bg-brand text-white shadow-lg hover:bg-accent"><FloatingIcon size={30}/></a>
+    {(s.floating === "whatsapp" ? s.whatsapp : number) && <a href={s.demo ? undefined : links[s.floating]} aria-label={c[s.floating]} className="fixed right-5 bottom-5 grid size-15 place-items-center rounded-full border-2 bg-brand text-white shadow-lg hover:bg-accent"><FloatingIcon size={30}/></a>}
   </section>;
 }
